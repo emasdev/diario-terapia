@@ -1,4 +1,5 @@
 import type { TextareaHTMLAttributes } from 'react';
+import { useId } from 'react';
 import styles from './Textarea.module.css';
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -7,7 +8,9 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 }
 
 export const Textarea = ({ label, error, className = '', id, ...props }: TextareaProps) => {
-  const textareaId = id || props.name;
+  const generatedId = useId();
+  const textareaId = id || props.name || generatedId;
+  const errorId = `${textareaId}-error`;
   
   return (
     <div className={styles.wrapper}>
@@ -18,10 +21,12 @@ export const Textarea = ({ label, error, className = '', id, ...props }: Textare
       )}
       <textarea
         id={textareaId}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={error ? errorId : undefined}
         className={`${styles.textarea} ${error ? styles.error : ''} ${className}`}
         {...props}
       />
-      {error && <span className={styles.errorText}>{error}</span>}
+      {error && <span id={errorId} role="alert" className={styles.errorText}>{error}</span>}
     </div>
   );
 };

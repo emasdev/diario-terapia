@@ -9,7 +9,7 @@ export const Label = ({ required, children, className = '', ...props }: LabelPro
   return (
     <label className={`${styles.label} ${className}`} {...props}>
       {children}
-      {required && <span className={styles.required}>*</span>}
+      {required && <span aria-hidden="true" className={styles.required}>*</span>}
     </label>
   );
 };

@@ -34,6 +34,23 @@ export const closeDatabase = (): void => {
 
 // Función para eliminar la base de datos (para testing/reset)
 export const deleteDatabase = async (): Promise<void> => {
-  await db.delete();
-  await db.open();
+  try {
+    await db.delete();
+    await db.open();
+  } catch {
+    // Si falla, intentar abrir de todos modos
+    try {
+      await db.open();
+    } catch {
+      // Ignorar errores al abrir
+    }
+  }
+};
+
+// Crear base de datos de testing con nombre único
+export const createTestDatabase = (): DiarioTerapiaDB => {
+  const testDb = new DiarioTerapiaDB();
+  // Override del nombre para testing
+  Object.defineProperty(testDb, 'name', { value: `DiarioTerapiaDB_Test_${Date.now()}`, writable: true });
+  return testDb;
 };

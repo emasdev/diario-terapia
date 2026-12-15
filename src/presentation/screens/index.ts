@@ -10,3 +10,4 @@ export { HistoryScreen } from './HistoryScreen';
 export { PatternsScreen } from './PatternsScreen';
 export { ReportsScreen } from './ReportsScreen';
 export { SettingsScreen } from './SettingsScreen';
+export { NotFoundScreen } from './NotFoundScreen';

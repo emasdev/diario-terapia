@@ -19,4 +19,5 @@ export const routes = {
   patterns: '/patterns',
   reports: '/reports',
   settings: '/settings',
+  notFound: '/404',
 } as const;

@@ -6,7 +6,7 @@ interface ErrorMessageProps {
 
 export const ErrorMessage = ({ children }: ErrorMessageProps) => {
   return (
-    <span className={styles.error}>
+    <span role="alert" className={styles.error}>
       {children}
     </span>
   );

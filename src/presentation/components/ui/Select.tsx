@@ -1,4 +1,5 @@
 import type { SelectHTMLAttributes } from 'react';
+import { useId } from 'react';
 import styles from './Select.module.css';
 
 interface SelectOption {
@@ -13,7 +14,9 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 export const Select = ({ label, error, options, className = '', id, ...props }: SelectProps) => {
-  const selectId = id || props.name;
+  const generatedId = useId();
+  const selectId = id || props.name || generatedId;
+  const errorId = `${selectId}-error`;
   
   return (
     <div className={styles.wrapper}>
@@ -24,6 +27,8 @@ export const Select = ({ label, error, options, className = '', id, ...props }: 
       )}
       <select
         id={selectId}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={error ? errorId : undefined}
         className={`${styles.select} ${error ? styles.error : ''} ${className}`}
         {...props}
       >
@@ -33,7 +38,7 @@ export const Select = ({ label, error, options, className = '', id, ...props }: 
           </option>
         ))}
       </select>
-      {error && <span className={styles.errorText}>{error}</span>}
+      {error && <span id={errorId} role="alert" className={styles.errorText}>{error}</span>}
     </div>
   );
 };

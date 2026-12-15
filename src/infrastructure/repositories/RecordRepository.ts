@@ -3,18 +3,29 @@ import type { BaseRecord, CreateRecordInput, UpdateRecordInput, ModuleType } fro
 import { db } from '@infrastructure/database/db';
 import { generateUUID } from '@shared/utils/uuid';
 import { getLocalDateString, getLocalTimeString, getTimezone } from '@shared/utils/date';
+import type { Table } from 'dexie';
+
+interface DatabaseWithRecords {
+  records: Table<BaseRecord, string>;
+}
 
 export class RecordRepository implements IRecordRepository {
+  private database: DatabaseWithRecords;
+
+  constructor(database?: DatabaseWithRecords) {
+    this.database = database || db;
+  }
+
   async getAll(): Promise<BaseRecord[]> {
-    return db.records.where('isDeleted').equals(0).toArray();
+    return this.database.records.where('isDeleted').equals(0).toArray();
   }
 
   async getById(id: string): Promise<BaseRecord | undefined> {
-    return db.records.get(id);
+    return this.database.records.get(id);
   }
 
   async getByModuleType(moduleType: ModuleType): Promise<BaseRecord[]> {
-    return db.records
+    return this.database.records
       .where('moduleType')
       .equals(moduleType)
       .and(record => !record.isDeleted)
@@ -22,7 +33,7 @@ export class RecordRepository implements IRecordRepository {
   }
 
   async getByDateRange(startDate: string, endDate: string): Promise<BaseRecord[]> {
-    return db.records
+    return this.database.records
       .where('localDate')
       .between(startDate, endDate, true, true)
       .and(record => !record.isDeleted)
@@ -30,7 +41,7 @@ export class RecordRepository implements IRecordRepository {
   }
 
   async getByTag(tag: string): Promise<BaseRecord[]> {
-    return db.records
+    return this.database.records
       .where('tags')
       .equals(tag)
       .and(record => !record.isDeleted)
@@ -59,17 +70,17 @@ export class RecordRepository implements IRecordRepository {
       ...rest
     };
 
-    await db.records.add(record);
+    await this.database.records.add(record);
     return id;
   }
 
   async update(id: string, updates: UpdateRecordInput): Promise<void> {
-    const existing = await db.records.get(id);
+    const existing = await this.database.records.get(id);
     if (!existing) {
       throw new Error(`Record with id ${id} not found`);
     }
 
-    await db.records.update(id, {
+    await this.database.records.update(id, {
       ...updates,
       updatedAt: new Date()
     });
@@ -80,7 +91,7 @@ export class RecordRepository implements IRecordRepository {
   }
 
   async hardDelete(id: string): Promise<void> {
-    await db.records.delete(id);
+    await this.database.records.delete(id);
   }
 
   async search(query: string): Promise<BaseRecord[]> {

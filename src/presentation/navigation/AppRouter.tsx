@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { routes } from './routes';
 import { BottomNav } from './BottomNav';
 import { Header } from '@presentation/components/layout';
@@ -14,7 +14,8 @@ import {
   HistoryScreen,
   PatternsScreen,
   ReportsScreen,
-  SettingsScreen
+  SettingsScreen,
+  NotFoundScreen
 } from '@presentation/screens';
 
 export const AppRouter = () => {
@@ -24,6 +25,7 @@ export const AppRouter = () => {
       <main>
         <Routes>
           <Route path={routes.home} element={<HomeScreen />} />
+          <Route path="/" element={<Navigate to={routes.home} replace />} />
           
           <Route path={routes.thoughts} element={<ThoughtsScreen />} />
           <Route path={routes.thoughtsNew} element={<ThoughtsNewScreen />} />
@@ -42,7 +44,8 @@ export const AppRouter = () => {
           <Route path={routes.reports} element={<ReportsScreen />} />
           <Route path={routes.settings} element={<SettingsScreen />} />
           
-          <Route path="*" element={<HomeScreen />} />
+          <Route path={routes.notFound} element={<NotFoundScreen />} />
+          <Route path="*" element={<Navigate to={routes.notFound} replace />} />
         </Routes>
       </main>
       <BottomNav />
