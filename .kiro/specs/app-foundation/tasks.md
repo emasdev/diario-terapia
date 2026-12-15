@@ -16,27 +16,27 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 1 — Setup del proyecto
 
-- [ ] Inicializar proyecto Vite con React y TypeScript.
-- [ ] Configurar ESLint con configuración estricta.
-- [ ] Configurar Prettier.
-- [ ] Configurar tsconfig.json con paths aliases.
-- [ ] Configurar vite.config.ts con aliases.
-- [ ] Configurar vitest.config.ts.
-- [ ] Crear estructura de carpetas según design.md.
-- [ ] Crear archivo .gitignore.
-- [ ] Ejecutar build inicial y verificar que compila.
-- [ ] Ejecutar linter y corregir errores.
+- [x] Inicializar proyecto Vite con React y TypeScript.
+- [x] Configurar ESLint con configuración estricta.
+- [x] Configurar Prettier.
+- [x] Configurar tsconfig.json con paths aliases.
+- [x] Configurar vite.config.ts con aliases.
+- [x] Configurar vitest.config.ts.
+- [x] Crear estructura de carpetas según design.md.
+- [x] Crear archivo .gitignore.
+- [x] Ejecutar build inicial y verificar que compila.
+- [x] Ejecutar linter y corregir errores.
 
 **Gate:** Proyecto compila sin errores, lint pasa, estructura de carpetas creada.
 
 ## Fase 2 — PWA básica
 
-- [ ] Instalar vite-plugin-pwa.
-- [ ] Configurar vite-plugin-pwa en vite.config.ts.
-- [ ] Crear Web App Manifest (manifest.json).
-- [ ] Crear iconos placeholders en todas las resoluciones requeridas (SVG simple).
-- [ ] Configurar estrategia de caché para assets estáticos.
-- [ ] Excluir datos sensibles del caché (registros, exportaciones, respaldos).
+- [x] Instalar vite-plugin-pwa.
+- [x] Configurar vite-plugin-pwa en vite.config.ts.
+- [x] Crear Web App Manifest (manifest.json).
+- [x] Crear iconos placeholders en todas las resoluciones requeridas (SVG simple).
+- [x] Configurar estrategia de caché para assets estáticos.
+- [x] Excluir datos sensibles del caché (registros, exportaciones, respaldos).
 - [ ] Verificar manifest en Lighthouse.
 - [ ] Probar instalación en navegador.
 
@@ -44,19 +44,19 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 3 — Sistema de diseño
 
-- [ ] Crear tokens de color en `@shared/constants/colors.ts`.
-- [ ] Crear constantes de tipografía.
-- [ ] Crear escala de spacing.
-- [ ] Implementar componente Button.
-- [ ] Implementar componente Card.
-- [ ] Implementar componente Input.
-- [ ] Implementar componente Textarea.
-- [ ] Implementar componente Select.
-- [ ] Implementar componente Label.
-- [ ] Implementar componente ErrorMessage.
-- [ ] Implementar componente LoadingSpinner.
-- [ ] Crear ThemeProvider con CSS variables.
-- [ ] Aplicar estilos globales (reset, tipografía base).
+- [x] Crear tokens de color en `@shared/constants/colors.ts`.
+- [x] Crear constantes de tipografía.
+- [x] Crear escala de spacing.
+- [x] Implementar componente Button.
+- [x] Implementar componente Card.
+- [x] Implementar componente Input.
+- [x] Implementar componente Textarea.
+- [x] Implementar componente Select.
+- [x] Implementar componente Label.
+- [x] Implementar componente ErrorMessage.
+- [x] Implementar componente LoadingSpinner.
+- [x] Crear ThemeProvider con CSS variables.
+- [x] Aplicar estilos globales (reset, tipografía base).
 - [ ] Verificar accesibilidad de componentes.
 - [ ] Escribir pruebas unitarias de componentes.
 
@@ -64,15 +64,15 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 4 — IndexedDB con Dexie
 
-- [ ] Instalar dexie.
-- [ ] Crear archivo `@infrastructure/database/db.ts`.
-- [ ] Definir clase DiarioTerapiaDB con Dexie.
-- [ ] Definir interfaz BaseRecord.
-- [ ] Configurar stores y versión inicial (v1).
-- [ ] Implementar estructura de migraciones para versiones futuras.
-- [ ] Documentar estrategia de versionado y reglas de migración.
-- [ ] Crear función de inicialización de base de datos.
-- [ ] Manejar errores de apertura de base de datos.
+- [x] Instalar dexie.
+- [x] Crear archivo `@infrastructure/database/db.ts`.
+- [x] Definir clase DiarioTerapiaDB con Dexie.
+- [x] Definir interfaz BaseRecord.
+- [x] Configurar stores y versión inicial (v1).
+- [x] Implementar estructura de migraciones para versiones futuras.
+- [x] Documentar estrategia de versionado y reglas de migración.
+- [x] Crear función de inicialización de base de datos.
+- [x] Manejar errores de apertura de base de datos.
 - [ ] Escribir pruebas de conexión a base de datos.
 - [ ] Escribir pruebas de migración.
 
