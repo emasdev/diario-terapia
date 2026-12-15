@@ -1,0 +1,12 @@
+.label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-bottom: var(--spacing-xs);
+}
+
+.required {
+  color: var(--color-terracotta);
+  margin-left: var(--spacing-xs);
+}

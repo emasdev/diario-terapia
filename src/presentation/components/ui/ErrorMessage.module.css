@@ -1,0 +1,6 @@
+.error {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-terracotta);
+  margin-top: var(--spacing-xs);
+}

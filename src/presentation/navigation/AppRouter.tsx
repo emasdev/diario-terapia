@@ -1,0 +1,51 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { routes } from './routes';
+import { BottomNav } from './BottomNav';
+import { Header } from '@presentation/components/layout';
+import {
+  HomeScreen,
+  ThoughtsScreen,
+  ThoughtsNewScreen,
+  SchemasScreen,
+  SocialAnxietyScreen,
+  HabitsScreen,
+  HabitsNewScreen,
+  BehavioralActivationScreen,
+  HistoryScreen,
+  PatternsScreen,
+  ReportsScreen,
+  SettingsScreen
+} from '@presentation/screens';
+
+export const AppRouter = () => {
+  return (
+    <BrowserRouter>
+      <Header />
+      <main>
+        <Routes>
+          <Route path={routes.home} element={<HomeScreen />} />
+          
+          <Route path={routes.thoughts} element={<ThoughtsScreen />} />
+          <Route path={routes.thoughtsNew} element={<ThoughtsNewScreen />} />
+          
+          <Route path={routes.schemas} element={<SchemasScreen />} />
+          
+          <Route path={routes.socialAnxiety} element={<SocialAnxietyScreen />} />
+          
+          <Route path={routes.habits} element={<HabitsScreen />} />
+          <Route path={routes.habitsNew} element={<HabitsNewScreen />} />
+          
+          <Route path={routes.behavioralActivation} element={<BehavioralActivationScreen />} />
+          
+          <Route path={routes.history} element={<HistoryScreen />} />
+          <Route path={routes.patterns} element={<PatternsScreen />} />
+          <Route path={routes.reports} element={<ReportsScreen />} />
+          <Route path={routes.settings} element={<SettingsScreen />} />
+          
+          <Route path="*" element={<HomeScreen />} />
+        </Routes>
+      </main>
+      <BottomNav />
+    </BrowserRouter>
+  );
+};
