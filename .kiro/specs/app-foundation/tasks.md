@@ -80,30 +80,30 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 5 — Repositorios base
 
-- [ ] Crear contrato IRecordRepository en `@application/repositories/IRecordRepository.ts`.
-- [ ] Implementar RecordRepository en `@infrastructure/repositories/RecordRepository.ts`.
-- [ ] Implementar método getAll().
-- [ ] Implementar método getById().
-- [ ] Implementar método getByModuleType().
-- [ ] Implementar método getByDateRange().
-- [ ] Implementar método getByTag().
-- [ ] Implementar método create().
-- [ ] Implementar método update().
-- [ ] Implementar softDelete() (marcar como eliminado).
-- [ ] Implementar hardDelete() (eliminación definitiva).
-- [ ] Implementar método search() (búsqueda por texto).
+- [x] Crear contrato IRecordRepository en `@application/repositories/IRecordRepository.ts`.
+- [x] Implementar RecordRepository en `@infrastructure/repositories/RecordRepository.ts`.
+- [x] Implementar método getAll().
+- [x] Implementar método getById().
+- [x] Implementar método getByModuleType().
+- [x] Implementar método getByDateRange().
+- [x] Implementar método getByTag().
+- [x] Implementar método create().
+- [x] Implementar método update().
+- [x] Implementar softDelete() (marcar como eliminado).
+- [x] Implementar hardDelete() (eliminación definitiva).
+- [x] Implementar método search() (búsqueda por texto).
 - [ ] Escribir pruebas unitarias de repositorio.
 
 **Gate:** Todas las operaciones CRUD funcionando, pruebas pasan.
 
 ## Fase 6 — Navegación
 
-- [ ] Instalar react-router-dom.
-- [ ] Crear archivo de rutas en `@presentation/navigation/routes.ts`.
-- [ ] Implementar AppRouter con Routes.
-- [ ] Crear pantalla placeholder para cada ruta.
-- [ ] Implementar navegación inferior (BottomNav) para móvil.
-- [ ] Implementar navegación superior (Header) con menú.
+- [x] Instalar react-router-dom.
+- [x] Crear archivo de rutas en `@presentation/navigation/routes.ts`.
+- [x] Implementar AppRouter con Routes.
+- [x] Crear pantalla placeholder para cada ruta.
+- [x] Implementar navegación inferior (BottomNav) para móvil.
+- [x] Implementar navegación superior (Header) con menú.
 - [ ] Manejar ruta 404 (NotFound).
 - [ ] Implementar redirección de raíz a módulo principal.
 - [ ] Escribir pruebas de navegación.
@@ -112,18 +112,18 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 7 — Utilidades y tipos compartidos
 
-- [ ] Crear utilidad de generación de UUID.
-- [ ] Crear utilidades de fecha (format, parse, timezone).
-- [ ] Crear utilidad de almacenamiento local (preferencias no sensibles).
+- [x] Crear utilidad de generación de UUID.
+- [x] Crear utilidades de fecha (format, parse, timezone).
+- [x] Crear utilidad de almacenamiento local (preferencias no sensibles).
 - [ ] Definir tipos de navegación.
-- [ ] Exportar todos los tipos y utilidades desde `@shared/index.ts`.
+- [x] Exportar todos los tipos y utilidades desde `@shared/index.ts`.
 
 **Gate:** Utilidades documentadas y probadas.
 
 ## Fase 8 — Manejo de errores
 
 - [ ] Crear ErrorBoundary global.
-- [ ] Implementar компонент de error para rutas.
+- [ ] Implementar componente de error para rutas.
 - [ ] Implementar manejador de errores de Dexie.
 - [ ] Implementar indicador de estado offline.
 - [ ] Implementar manejo de cuota de almacenamiento excedida.
