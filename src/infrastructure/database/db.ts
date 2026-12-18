@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { BaseRecord } from '@domain/entities/BaseRecord';
+import { createAppError, ErrorCode } from '@shared/utils/error';
 
 export class DiarioTerapiaDB extends Dexie {
   records!: Table<BaseRecord, string>;
@@ -22,8 +23,13 @@ export const initializeDatabase = async (): Promise<void> => {
     await db.open();
     console.log('IndexedDB initialized successfully');
   } catch (error) {
-    console.error('Failed to initialize IndexedDB:', error);
-    throw error;
+    const appError = createAppError(
+      ErrorCode.STORAGE_OPEN_FAILED,
+      'Failed to initialize IndexedDB',
+      { error }
+    );
+    console.error('Failed to initialize IndexedDB:', appError);
+    throw appError;
   }
 };
 

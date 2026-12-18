@@ -122,14 +122,14 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 8 — Manejo de errores
 
-- [ ] Crear ErrorBoundary global.
-- [ ] Implementar componente de error para rutas.
-- [ ] Implementar manejador de errores de Dexie.
-- [ ] Implementar indicador de estado offline.
-- [ ] Implementar manejo de cuota de almacenamiento excedida.
-- [ ] Crear componente Toast para notificaciones de error.
-- [ ] Crear formulario de reporte de errores (opcional).
-- [ ] Verificar que errores no rompan la aplicación silenciosamente.
+- [x] Crear ErrorBoundary global.
+- [x] Implementar componente de error para rutas.
+- [x] Implementar manejador de errores de Dexie.
+- [x] Implementar indicador de estado offline.
+- [x] Implementar manejo de cuota de almacenamiento excedida.
+- [x] Crear componente Toast para notificaciones de error.
+- [x] Crear formulario de reporte de errores (opcional).
+- [x] Verificar que errores no rompan la aplicación silenciosamente.
 
 **Gate:** Errores capturados y mostrados al usuario, aplicación no crashea.
 

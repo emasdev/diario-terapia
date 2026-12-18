@@ -6,3 +6,7 @@ export { Select } from './Select';
 export { Label } from './Label';
 export { ErrorMessage } from './ErrorMessage';
 export { LoadingSpinner } from './LoadingSpinner';
+
+export { ToastContainer, useToast } from '@presentation/components/error/Toast';
+export { ErrorBoundary } from '@presentation/components/error/ErrorBoundary';
+export { ErrorFallback } from '@presentation/components/error/ErrorFallback';
