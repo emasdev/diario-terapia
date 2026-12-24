@@ -75,8 +75,8 @@ export class RecordRepository implements IRecordRepository {
     };
 
     await this.database.records.add(record);
-    void pushRecordToFirestore(record).catch(() => {
-      // Sincronización en segundo plano: no bloquea el guardado offline-first
+    void pushRecordToFirestore(record).catch((err) => {
+      console.error('[Firestore Sync] Error al crear registro:', err);
     });
     return id;
   }
@@ -93,8 +93,8 @@ export class RecordRepository implements IRecordRepository {
     });
     const updated = await this.database.records.get(id);
     if (updated) {
-      void pushRecordToFirestore(updated).catch(() => {
-        // Sincronización en segundo plano: no bloquea el guardado offline-first
+      void pushRecordToFirestore(updated).catch((err) => {
+        console.error('[Firestore Sync] Error al actualizar registro:', err);
       });
     }
   }
@@ -105,8 +105,8 @@ export class RecordRepository implements IRecordRepository {
 
   async hardDelete(id: string): Promise<void> {
     await this.database.records.delete(id);
-    void deleteRecordFromFirestore(id).catch(() => {
-      // Sincronización en segundo plano
+    void deleteRecordFromFirestore(id).catch((err) => {
+      console.error('[Firestore Sync] Error al eliminar registro:', err);
     });
   }
 
