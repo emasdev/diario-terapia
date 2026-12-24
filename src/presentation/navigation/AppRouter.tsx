@@ -1,7 +1,15 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import type { User } from 'firebase/auth';
 import { routes } from './routes';
 import { BottomNav } from './BottomNav';
 import { Header } from '@presentation/components/layout';
+import { LoadingSpinner } from '@presentation/components/ui';
+import {
+  isFirebaseConfigured,
+  subscribeToAuthChanges,
+} from '@infrastructure/auth/firebase';
+import { LoginScreen } from '@presentation/screens/LoginScreen';
 import {
   HomeScreen,
   ThoughtsScreen,
@@ -20,6 +28,30 @@ import {
 } from '@presentation/screens';
 
 export const AppRouter = () => {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(!isFirebaseConfigured);
+
+  useEffect(() => {
+    if (!isFirebaseConfigured) return;
+    const unsubscribe = subscribeToAuthChanges((currentUser) => {
+      setUser(currentUser);
+      setAuthReady(true);
+    });
+    return unsubscribe;
+  }, []);
+
+  if (!authReady) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '48px 16px' }}>
+        <LoadingSpinner />
+      </div>
+    );
+  }
+
+  if (isFirebaseConfigured && !user) {
+    return <LoginScreen />;
+  }
+
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Header />

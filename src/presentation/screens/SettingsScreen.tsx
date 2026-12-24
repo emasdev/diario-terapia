@@ -1,4 +1,5 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import type { User } from 'firebase/auth';
 import { Card, Button } from '@presentation/components/ui';
 import {
   getModuleLabel,
@@ -9,6 +10,12 @@ import {
   type BackupData,
 } from '@application/services/ExportService';
 import { backupService } from '@application/services/BackupService';
+import {
+  isFirebaseConfigured,
+  signInWithGoogle,
+  signOutFromGoogle,
+  subscribeToAuthChanges,
+} from '@infrastructure/auth/firebase';
 import styles from './SettingsScreen.module.css';
 
 const EXPORTABLE_MODULES: ModuleType[] = [
@@ -37,6 +44,63 @@ export const SettingsScreen = () => {
     message: string;
   } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authStatus, setAuthStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = subscribeToAuthChanges((user) => {
+      setAuthUser(user);
+    });
+    return unsubscribe;
+  }, []);
+
+  const handleGoogleSignIn = async () => {
+    setAuthLoading(true);
+    setAuthStatus(null);
+    try {
+      const user = await signInWithGoogle();
+      setAuthStatus({
+        type: 'success',
+        message: user?.email
+          ? `Sesión iniciada como ${user.email}.`
+          : 'Sesión iniciada con Google.',
+      });
+    } catch (error) {
+      setAuthStatus({
+        type: 'error',
+        message:
+          error instanceof Error
+            ? `No se pudo iniciar sesión: ${error.message}`
+            : 'No se pudo iniciar sesión con Google.',
+      });
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleGoogleSignOut = async () => {
+    setAuthLoading(true);
+    setAuthStatus(null);
+    try {
+      await signOutFromGoogle();
+      setAuthStatus({
+        type: 'success',
+        message: 'Sesión cerrada.',
+      });
+    } catch {
+      setAuthStatus({
+        type: 'error',
+        message: 'No se pudo cerrar la sesión.',
+      });
+    } finally {
+      setAuthLoading(false);
+    }
+  };
 
   const toggleModule = (mod: ModuleType) => {
     setSelectedModules((prev) =>
@@ -131,6 +195,46 @@ export const SettingsScreen = () => {
 
   return (
     <div className={styles.container}>
+      <Card className={styles.section}>
+        <h2 className={styles.sectionTitle}>Cuenta (Google)</h2>
+        <p className={styles.description}>
+          Inicio de sesión opcional con Google. Tus registros del diario siguen
+          almacenados exclusivamente en este dispositivo y no se envían a Firebase.
+        </p>
+        {!isFirebaseConfigured ? (
+          <p className={styles.description}>
+            Configura las variables <code>VITE_FIREBASE_*</code> en <code>.env</code> para habilitar el acceso con Google.
+          </p>
+        ) : authUser ? (
+          <div className={styles.buttonGroup}>
+            <span className={styles.description}>
+              Conectado como: <strong>{authUser.email || authUser.displayName}</strong>
+            </span>
+            <Button variant="secondary" onClick={handleGoogleSignOut} disabled={authLoading}>
+              {authLoading ? 'Cerrando...' : 'Cerrar sesión'}
+            </Button>
+          </div>
+        ) : (
+          <div className={styles.buttonGroup}>
+            <Button onClick={handleGoogleSignIn} disabled={authLoading}>
+              {authLoading ? 'Conectando...' : 'Iniciar sesión con Google'}
+            </Button>
+          </div>
+        )}
+        {authStatus && (
+          <div
+            className={
+              authStatus.type === 'success'
+                ? styles.statusSuccess
+                : styles.statusError
+            }
+            role="status"
+          >
+            {authStatus.message}
+          </div>
+        )}
+      </Card>
+
       <Card className={styles.section}>
         <h2 className={styles.sectionTitle}>Privacidad</h2>
         <p className={styles.description}>
