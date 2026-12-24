@@ -11,6 +11,7 @@ import {
 } from '@infrastructure/auth/firebase';
 import { pullRecordsFromFirestore } from '@infrastructure/sync/firestoreSync';
 import { LoginScreen } from '@presentation/screens/LoginScreen';
+import { PrivacyProvider } from '@presentation/context/PrivacyContext';
 import {
   HomeScreen,
   ThoughtsScreen,
@@ -59,7 +60,8 @@ export const AppRouter = () => {
   }
 
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <PrivacyProvider>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Header />
       <main>
         <Routes>
@@ -89,7 +91,8 @@ export const AppRouter = () => {
           <Route path="*" element={<Navigate to={routes.notFound} replace />} />
         </Routes>
       </main>
-      <BottomNav />
-    </BrowserRouter>
+        <BottomNav />
+      </BrowserRouter>
+    </PrivacyProvider>
   );
 };

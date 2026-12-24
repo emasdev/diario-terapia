@@ -65,6 +65,31 @@
   color: var(--color-ink);
 }
 
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.privacyButton {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.privacyButtonActive {
+  background-color: rgba(113, 133, 117, 0.16);
+  border-color: var(--color-botanical);
+}
+
 .nav {
   display: none;
   align-items: center;
@@ -92,7 +117,32 @@
 }
 
 @media (min-width: 768px) {
-  .nav {
+  .rightGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.privacyButton {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.privacyButtonActive {
+  background-color: rgba(113, 133, 117, 0.16);
+  border-color: var(--color-botanical);
+}
+
+.nav {
     display: flex;
   }
 }

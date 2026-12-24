@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { routes } from '@presentation/navigation/routes';
+import { usePrivacy } from '@presentation/context/PrivacyContext';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -16,6 +17,7 @@ const navItems = [
 export const Header = ({ title = 'Diario-Terapia' }: HeaderProps) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { privacyMode, togglePrivacyMode } = usePrivacy();
   const isHome = location.pathname === routes.home;
 
   const handleBack = () => {
@@ -46,23 +48,35 @@ export const Header = ({ title = 'Diario-Terapia' }: HeaderProps) => {
           </Link>
         </div>
 
-        <nav className={styles.nav} aria-label="Navegación principal">
-          {navItems.map((item) => {
-            const isActive =
-              item.path === routes.home
-                ? location.pathname === routes.home
-                : location.pathname.startsWith(item.path);
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className={styles.rightGroup}>
+          <nav className={styles.nav} aria-label="Navegación principal">
+            {navItems.map((item) => {
+              const isActive =
+                item.path === routes.home
+                  ? location.pathname === routes.home
+                  : location.pathname.startsWith(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            onClick={togglePrivacyMode}
+            className={`${styles.privacyButton} ${privacyMode ? styles.privacyButtonActive : ''}`}
+            aria-label={privacyMode ? 'Desactivar modo privado' : 'Activar modo privado'}
+            title={privacyMode ? 'Modo privado activo (clic para mostrar textos)' : 'Modo privado desactivado (clic para ocultar textos)'}
+          >
+            {privacyMode ? '🙈' : '👁️'}
+          </button>
+        </div>
       </div>
     </header>
   );

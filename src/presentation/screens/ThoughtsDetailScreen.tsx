@@ -4,11 +4,13 @@ import { isThoughtRecord, type ThoughtRecord } from '@domain/entities/ThoughtRec
 import { recordRepository } from '@infrastructure/repositories/RecordRepository';
 import { routes } from '@presentation/navigation/routes';
 import { Button, Card, LoadingSpinner } from '@presentation/components/ui';
+import { usePrivacy } from '@presentation/context/PrivacyContext';
 import styles from './ThoughtsNewScreen.module.css';
 
 export const ThoughtsDetailScreen = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { privacyMode, setPrivacyMode } = usePrivacy();
 
   const [record, setRecord] = useState<ThoughtRecord | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -65,6 +67,32 @@ export const ThoughtsDetailScreen = () => {
         <Link to={routes.thoughts}>
           <Button variant="secondary">Volver a Registro TCC</Button>
         </Link>
+      </div>
+    );
+  }
+
+  if (privacyMode) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.topBar}>
+          <div>
+            <h1 className={styles.title}>Entrada TCC</h1>
+            <div className={styles.saveStatus}>
+              {record.localDate} · {record.localTime}
+            </div>
+          </div>
+          <Link to={routes.thoughts}>
+            <Button variant="ghost">Volver</Button>
+          </Link>
+        </div>
+        <Card>
+          <p className={styles.detailText}>
+            El contenido está oculto porque el modo privado está activo.
+          </p>
+          <div style={{ marginTop: 12 }}>
+            <Button onClick={() => setPrivacyMode(false)}>Mostrar texto</Button>
+          </div>
+        </Card>
       </div>
     );
   }

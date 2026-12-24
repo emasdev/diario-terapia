@@ -6,10 +6,12 @@ import { recordRepository } from '@infrastructure/repositories/RecordRepository'
 import { routes } from '@presentation/navigation/routes';
 import { Button, Card, LoadingSpinner } from '@presentation/components/ui';
 import { CalendarView } from '@presentation/components/history/CalendarView';
+import { usePrivacy } from '@presentation/context/PrivacyContext';
 import calendarStyles from '@presentation/components/history/CalendarView.module.css';
 import styles from './ThoughtsScreen.module.css';
 
 export const HistoryScreen = () => {
+  const { privacyMode } = usePrivacy();
   const [records, setRecords] = useState<BaseRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -142,7 +144,9 @@ export const HistoryScreen = () => {
                       </span>
                       <span className={styles.chip}>{getModuleLabel(record.moduleType)}</span>
                     </div>
-                    <p className={styles.entryText}>{getRecordPreview(record)}</p>
+                    <p className={styles.entryText}>
+                      {privacyMode ? '•••••••••• (modo privado)' : getRecordPreview(record)}
+                    </p>
                   </Card>
                 </Link>
               ))}

@@ -4,9 +4,11 @@ import { recordRepository } from '@infrastructure/repositories/RecordRepository'
 import { isThoughtRecord, type ThoughtRecord } from '@domain/entities/ThoughtRecord';
 import { routes } from '@presentation/navigation/routes';
 import { Button, Card, LoadingSpinner } from '@presentation/components/ui';
+import { usePrivacy } from '@presentation/context/PrivacyContext';
 import styles from './ThoughtsScreen.module.css';
 
 export const ThoughtsScreen = () => {
+  const { privacyMode } = usePrivacy();
   const [records, setRecords] = useState<ThoughtRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -65,8 +67,10 @@ export const ThoughtsScreen = () => {
               {entry.status === 'draft' ? 'Borrador' : 'Guardado'}
             </span>
           </div>
-          <p className={styles.entryText}>{preview}</p>
-          {entry.emotions.length > 0 && (
+          <p className={styles.entryText}>
+            {privacyMode ? '•••••••••• (modo privado)' : preview}
+          </p>
+          {!privacyMode && entry.emotions.length > 0 && (
             <div className={styles.chipRow}>
               {entry.emotions.slice(0, 4).map(emotion => (
                 <span key={emotion.id} className={styles.chip}>
