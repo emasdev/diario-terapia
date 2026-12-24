@@ -6,6 +6,7 @@ import {
   HomeScreen,
   ThoughtsScreen,
   ThoughtsNewScreen,
+  ThoughtsDetailScreen,
   SchemasScreen,
   SocialAnxietyScreen,
   HabitsScreen,
@@ -29,6 +30,8 @@ export const AppRouter = () => {
           
           <Route path={routes.thoughts} element={<ThoughtsScreen />} />
           <Route path={routes.thoughtsNew} element={<ThoughtsNewScreen />} />
+          <Route path="/thoughts/:id" element={<ThoughtsDetailScreen />} />
+          <Route path="/thoughts/:id/edit" element={<ThoughtsNewScreen />} />
           
           <Route path={routes.schemas} element={<SchemasScreen />} />
           

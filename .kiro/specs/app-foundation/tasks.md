@@ -115,7 +115,7 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 - [x] Crear utilidad de generación de UUID.
 - [x] Crear utilidades de fecha (format, parse, timezone).
 - [x] Crear utilidad de almacenamiento local (preferencias no sensibles).
-- [ ] Definir tipos de navegación.
+- [x] Definir tipos de navegación.
 - [x] Exportar todos los tipos y utilidades desde `@shared/index.ts`.
 
 **Gate:** Utilidades documentadas y probadas.

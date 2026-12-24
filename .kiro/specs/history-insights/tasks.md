@@ -20,17 +20,17 @@ Cada fase deberá incluir pruebas y validación antes de continuar.
 
 ## Fase 0 — Inspección y diagnóstico
 
-- [ ] Inspeccionar estructura del repositorio.
-- [ ] Identificar stack y dependencias.
-- [ ] Identificar configuración PWA.
-- [ ] Verificar compatibilidad y funcionamiento Android.
-- [ ] Identificar almacenamiento IndexedDB.
-- [ ] Identificar modelos y repositorios existentes.
-- [ ] Identificar módulos que generan registros.
-- [ ] Evaluar qué información estructurada está disponible.
-- [ ] Detectar duplicaciones y brechas de datos.
-- [ ] Proponer arquitectura de integración.
-- [ ] Identificar pruebas existentes.
+- [x] Inspeccionar estructura del repositorio.
+- [x] Identificar stack y dependencias.
+- [x] Identificar configuración PWA.
+- [x] Verificar compatibilidad y funcionamiento Android.
+- [x] Identificar almacenamiento IndexedDB.
+- [x] Identificar modelos y repositorios existentes.
+- [x] Identificar módulos que generan registros.
+- [x] Evaluar qué información estructurada está disponible.
+- [x] Detectar duplicaciones y brechas de datos.
+- [x] Proponer arquitectura de integración.
+- [x] Identificar pruebas existentes.
 
 **Gate:** presentar diagnóstico y propuesta. Esperar aprobación antes de implementar.
 

@@ -17,7 +17,7 @@ export class RecordRepository implements IRecordRepository {
   }
 
   async getAll(): Promise<BaseRecord[]> {
-    return this.database.records.where('isDeleted').equals(0).toArray();
+    return this.database.records.filter(record => !record.isDeleted).toArray();
   }
 
   async getById(id: string): Promise<BaseRecord | undefined> {

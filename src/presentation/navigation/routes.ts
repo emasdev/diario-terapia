@@ -3,6 +3,7 @@ export const routes = {
   thoughts: '/thoughts',
   thoughtsNew: '/thoughts/new',
   thoughtsDetail: (id: string) => `/thoughts/${id}`,
+  thoughtsEdit: (id: string) => `/thoughts/${id}/edit`,
   schemas: '/schemas',
   schemasNew: '/schemas/new',
   schemasDetail: (id: string) => `/schemas/${id}`,

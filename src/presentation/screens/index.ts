@@ -1,6 +1,7 @@
 export { HomeScreen } from './HomeScreen';
 export { ThoughtsScreen } from './ThoughtsScreen';
 export { ThoughtsNewScreen } from './ThoughtsNewScreen';
+export { ThoughtsDetailScreen } from './ThoughtsDetailScreen';
 export { SchemasScreen } from './SchemasScreen';
 export { SocialAnxietyScreen } from './SocialAnxietyScreen';
 export { HabitsScreen } from './HabitsScreen';
