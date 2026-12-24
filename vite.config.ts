@@ -3,7 +3,10 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const base = process.env.VITE_BASE || '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -17,17 +20,18 @@ export default defineConfig({
         background_color: '#F5F0E6',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
+        start_url: base,
+        scope: base,
         categories: ['health', 'lifestyle', 'productivity'],
         icons: [
           {
-            src: '/icons/icon-192x192.svg',
+            src: `${base}icons/icon-192x192.svg`,
             sizes: '192x192',
             type: 'image/svg+xml',
             purpose: 'any maskable'
           },
           {
-            src: '/icons/icon-512x512.svg',
+            src: `${base}icons/icon-512x512.svg`,
             sizes: '512x512',
             type: 'image/svg+xml',
             purpose: 'any maskable'
