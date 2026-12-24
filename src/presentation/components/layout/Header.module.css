@@ -10,6 +10,32 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.backButton {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.backButton:hover {
+  background-color: var(--color-paper);
 }
 
 .logo {
@@ -39,8 +65,34 @@
   color: var(--color-ink);
 }
 
+.nav {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.navLink {
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navLink:hover {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.navLinkActive {
+  background-color: rgba(113, 133, 117, 0.16);
+  color: var(--color-ink);
+}
+
 @media (min-width: 768px) {
-  .header {
-    display: none;
+  .nav {
+    display: flex;
   }
 }
