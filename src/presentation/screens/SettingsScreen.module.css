@@ -39,3 +39,52 @@
     flex-direction: row;
   }
 }
+
+.moduleFilter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.fileInput {
+  display: none;
+}
+
+.statusSuccess {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-surface-alt, #e8f5e9);
+  color: var(--color-ink);
+  font-size: var(--font-size-sm);
+}
+
+.statusError {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md, 8px);
+  background-color: #fdecea;
+  color: #b71c1c;
+  font-size: var(--font-size-sm);
+}
+
+.backupPreview {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: var(--radius-md, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+}

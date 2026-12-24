@@ -135,27 +135,27 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 9 — Exportación y respaldo
 
-- [ ] Implementar ExportService.
-- [ ] Implementar método de exportación completa (JSON).
-- [ ] Implementar método de exportación filtrada por módulo.
-- [ ] Crear pantalla de exportación en Settings.
-- [ ] Implementar BackupService.
-- [ ] Implementar validación de archivo de respaldo.
-- [ ] Implementar restauración con merge.
-- [ ] Implementar restauración con reemplazo.
-- [ ] Crear pantalla de importación en Settings.
-- [ ] Escribir pruebas de exportación e importación.
+- [x] Implementar ExportService.
+- [x] Implementar método de exportación completa (JSON).
+- [x] Implementar método de exportación filtrada por módulo.
+- [x] Crear pantalla de exportación en Settings.
+- [x] Implementar BackupService.
+- [x] Implementar validación de archivo de respaldo.
+- [x] Implementar restauración con merge.
+- [x] Implementar restauración con reemplazo.
+- [x] Crear pantalla de importación en Settings.
+- [x] Escribir pruebas de exportación e importación.
 
 **Gate:** Exportación e importación funcionan correctamente, datos integrity validados.
 
 ## Fase 10 — Pruebas de integración
 
-- [ ] Crear prueba E2E de instalación de PWA.
-- [ ] Crear prueba E2E de navegación.
-- [ ] Crear prueba E2E de creación de registro.
-- [ ] Crear prueba E2E de exportación.
-- [ ] Ejecutar todas las pruebas.
-- [ ] Corregir fallos encontrados.
+- [x] Crear prueba E2E de instalación de PWA.
+- [x] Crear prueba E2E de navegación.
+- [x] Crear prueba E2E de creación de registro.
+- [x] Crear prueba E2E de exportación.
+- [x] Ejecutar todas las pruebas.
+- [x] Corregir fallos encontrados.
 
 **Gate:** Todas las pruebas pasan.
 
@@ -177,12 +177,12 @@ No asumir que el proyecto necesita una arquitectura nueva. No modificar funciona
 
 ## Fase 12 — Documentación técnica
 
-- [ ] Documentar arquitectura y decisiones técnicas.
-- [ ] Documentar esquema de base de datos.
-- [ ] Documentar API de repositorios.
-- [ ] Documentar instrucciones de desarrollo.
-- [ ] Documentar limitaciones de seguridad.
-- [ ] Actualizar README.md con instrucciones de setup.
+- [x] Documentar arquitectura y decisiones técnicas.
+- [x] Documentar esquema de base de datos.
+- [x] Documentar API de repositorios.
+- [x] Documentar instrucciones de desarrollo.
+- [x] Documentar limitaciones de seguridad.
+- [x] Actualizar README.md con instrucciones de setup.
 
 **Gate:** Documentación completa y actualizada.
 
