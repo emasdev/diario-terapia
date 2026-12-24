@@ -3,6 +3,10 @@ import type { BaseRecord, CreateRecordInput, UpdateRecordInput, ModuleType } fro
 import { db } from '@infrastructure/database/db';
 import { generateUUID } from '@shared/utils/uuid';
 import { getLocalDateString, getLocalTimeString, getTimezone } from '@shared/utils/date';
+import {
+  deleteRecordFromFirestore,
+  pushRecordToFirestore,
+} from '@infrastructure/sync/firestoreSync';
 import type { Table } from 'dexie';
 
 interface DatabaseWithRecords {
@@ -71,6 +75,9 @@ export class RecordRepository implements IRecordRepository {
     };
 
     await this.database.records.add(record);
+    void pushRecordToFirestore(record).catch(() => {
+      // Sincronización en segundo plano: no bloquea el guardado offline-first
+    });
     return id;
   }
 
@@ -84,6 +91,12 @@ export class RecordRepository implements IRecordRepository {
       ...updates,
       updatedAt: new Date()
     });
+    const updated = await this.database.records.get(id);
+    if (updated) {
+      void pushRecordToFirestore(updated).catch(() => {
+        // Sincronización en segundo plano: no bloquea el guardado offline-first
+      });
+    }
   }
 
   async softDelete(id: string): Promise<void> {
@@ -92,6 +105,9 @@ export class RecordRepository implements IRecordRepository {
 
   async hardDelete(id: string): Promise<void> {
     await this.database.records.delete(id);
+    void deleteRecordFromFirestore(id).catch(() => {
+      // Sincronización en segundo plano
+    });
   }
 
   async search(query: string): Promise<BaseRecord[]> {

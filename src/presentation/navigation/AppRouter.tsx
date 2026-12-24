@@ -9,6 +9,7 @@ import {
   isFirebaseConfigured,
   subscribeToAuthChanges,
 } from '@infrastructure/auth/firebase';
+import { pullRecordsFromFirestore } from '@infrastructure/sync/firestoreSync';
 import { LoginScreen } from '@presentation/screens/LoginScreen';
 import {
   HomeScreen,
@@ -36,6 +37,11 @@ export const AppRouter = () => {
     const unsubscribe = subscribeToAuthChanges((currentUser) => {
       setUser(currentUser);
       setAuthReady(true);
+      if (currentUser) {
+        void pullRecordsFromFirestore().catch(() => {
+          // Si está offline o Firestore aún no tiene reglas, sigue funcionando en local
+        });
+      }
     });
     return unsubscribe;
   }, []);
