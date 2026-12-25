@@ -79,6 +79,7 @@ export const AppRouter = () => {
 
             <Route path={routes.habits} element={<HabitsScreen />} />
             <Route path={routes.habitsNew} element={<HabitsNewScreen />} />
+          <Route path="/habits/:id/edit" element={<HabitsNewScreen />} />
 
             <Route path={routes.behavioralActivation} element={<BehavioralActivationScreen />} />
 

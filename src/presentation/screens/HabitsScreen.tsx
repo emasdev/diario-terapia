@@ -266,13 +266,22 @@ export const HabitsScreen = () => {
                           ? 'Ocultar calendario'
                           : 'Ver calendario de seguimiento'}
                       </button>
-                      <button
-                        type="button"
-                        className={`${styles.textBtn} ${styles.deleteBtn}`}
-                        onClick={() => void handleDelete(habit)}
-                      >
-                        Eliminar
-                      </button>
+                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                        <button
+                          type="button"
+                          className={styles.textBtn}
+                          onClick={() => navigate(routes.habitsEdit(habit.id))}
+                        >
+                          Editar
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.textBtn} ${styles.deleteBtn}`}
+                          onClick={() => void handleDelete(habit)}
+                        >
+                          Eliminar
+                        </button>
+                      </div>
                     </div>
 
                     {isExpanded && (

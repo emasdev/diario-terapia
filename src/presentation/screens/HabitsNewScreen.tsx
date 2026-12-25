@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   HABIT_DIRECTION_LABELS,
   HABIT_DIRECTION_SUBTITLES,
   type HabitDirection,
+  type HabitRecord,
 } from '@domain/entities/HabitRecord';
 import { RecordRepository } from '@infrastructure/repositories/RecordRepository';
 import {
@@ -12,6 +13,7 @@ import {
   ErrorMessage,
   Input,
   Label,
+  LoadingSpinner,
   Textarea,
 } from '@presentation/components/ui';
 import { routes } from '@presentation/navigation/routes';
@@ -21,6 +23,8 @@ const repository = new RecordRepository();
 
 export const HabitsNewScreen = () => {
   const navigate = useNavigate();
+  const { id } = useParams<{ id?: string }>();
+  const isEditing = Boolean(id);
   const [searchParams] = useSearchParams();
   const initialDirection: HabitDirection =
     searchParams.get('direction') === 'break' ? 'break' : 'build';
@@ -30,7 +34,44 @@ export const HabitsNewScreen = () => {
   const [cue, setCue] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(isEditing);
   const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    const loadHabit = async () => {
+      try {
+        const record = await repository.getById(id);
+        if (!active) return;
+        if (!record || record.isDeleted || record.moduleType !== 'habits') {
+          setError('No se encontró la conducta que intentas editar.');
+          return;
+        }
+        const habit = record as HabitRecord;
+        setDirection(habit.direction === 'break' ? 'break' : 'build');
+        setTitle(habit.title || '');
+        setCue(habit.cue || '');
+        setNotes(habit.notes || '');
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'No se pudo cargar el hábito para editar.'
+          );
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    };
+    void loadHabit();
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -43,16 +84,24 @@ export const HabitsNewScreen = () => {
     setError(null);
     setIsSaving(true);
     try {
-      await repository.create({
-        moduleType: 'habits',
-        recordType: 'habit',
+      const payload = {
         title: trimmedTitle,
         direction,
         cue: cue.trim() || undefined,
         notes: notes.trim() || undefined,
-        logs: {},
         tags: [direction === 'build' ? 'adquisicion' : 'extincion'],
-      });
+      };
+
+      if (id) {
+        await repository.update(id, payload);
+      } else {
+        await repository.create({
+          moduleType: 'habits',
+          recordType: 'habit',
+          ...payload,
+          logs: {},
+        });
+      }
       navigate(routes.habits);
     } catch (err) {
       setError(
@@ -66,10 +115,17 @@ export const HabitsNewScreen = () => {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Nuevo hábito</h1>
+        <h1 className={styles.title}>
+          {isEditing ? 'Editar hábito' : 'Nuevo hábito'}
+        </h1>
       </div>
 
       <Card>
+        {isLoading ? (
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '2rem 0' }}>
+            <LoadingSpinner />
+          </div>
+        ) : (
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.field}>
             <Label>Tipo de cambio conductual</Label>
@@ -172,10 +228,15 @@ export const HabitsNewScreen = () => {
               Cancelar
             </Button>
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? 'Guardando...' : 'Guardar hábito'}
+              {isSaving
+                ? 'Guardando...'
+                : isEditing
+                  ? 'Guardar cambios'
+                  : 'Guardar hábito'}
             </Button>
           </div>
         </form>
+        )}
       </Card>
     </div>
   );

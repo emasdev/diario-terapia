@@ -13,6 +13,7 @@ export const routes = {
   habits: '/habits',
   habitsNew: '/habits/new',
   habitsDetail: (id: string) => `/habits/${id}`,
+  habitsEdit: (id: string) => `/habits/${id}/edit`,
   behavioralActivation: '/behavioral-activation',
   behavioralActivationNew: '/behavioral-activation/new',
   behavioralActivationDetail: (id: string) => `/behavioral-activation/${id}`,
