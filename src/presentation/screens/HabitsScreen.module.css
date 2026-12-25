@@ -209,6 +209,68 @@
   font-weight: 500;
 }
 
+.menuWrapper {
+  position: relative;
+}
+
+.menuTrigger {
+  background: transparent;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text-primary, #1f2937);
+  cursor: pointer;
+}
+
+.menuTrigger:hover {
+  background-color: var(--bg-secondary, #f3f4f6);
+}
+
+.actionMenu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  min-width: 130px;
+  background-color: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem;
+  z-index: 10;
+}
+
+.menuItem {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary, #1f2937);
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background-color: var(--bg-secondary, #f3f4f6);
+}
+
+.menuItemDanger {
+  color: #b91c1c;
+}
+
+.menuItemDanger:hover {
+  background-color: #fee2e2;
+}
+
 .emptyText {
   margin: 0;
   font-size: 0.88rem;

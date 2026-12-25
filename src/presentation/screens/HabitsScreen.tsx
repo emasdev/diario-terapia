@@ -50,6 +50,7 @@ export const HabitsScreen = () => {
   const { privacyMode } = usePrivacy();
   const [habits, setHabits] = useState<HabitRecord[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -88,6 +89,20 @@ export const HabitsScreen = () => {
   useEffect(() => {
     void loadHabits();
   }, [loadHabits]);
+
+  useEffect(() => {
+    if (!openMenuId) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target?.closest('[data-habit-menu]')) {
+        setOpenMenuId(null);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [openMenuId]);
 
   const updateHabitDate = async (
     habit: HabitRecord,
@@ -272,21 +287,46 @@ export const HabitsScreen = () => {
                           ? 'Ocultar calendario'
                           : 'Ver calendario de seguimiento'}
                       </button>
-                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <div className={styles.menuWrapper} data-habit-menu>
                         <button
                           type="button"
-                          className={styles.textBtn}
-                          onClick={() => navigate(routes.habitsEdit(habit.id))}
+                          className={styles.menuTrigger}
+                          aria-label="Acciones del hábito"
+                          aria-expanded={openMenuId === habit.id}
+                          onClick={() =>
+                            setOpenMenuId(
+                              openMenuId === habit.id ? null : habit.id
+                            )
+                          }
                         >
-                          Editar
+                          ⋮
                         </button>
-                        <button
-                          type="button"
-                          className={`${styles.textBtn} ${styles.deleteBtn}`}
-                          onClick={() => void handleDelete(habit)}
-                        >
-                          Eliminar
-                        </button>
+                        {openMenuId === habit.id && (
+                          <div className={styles.actionMenu} role="menu">
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={styles.menuItem}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                navigate(routes.habitsEdit(habit.id));
+                              }}
+                            >
+                              Editar
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={`${styles.menuItem} ${styles.menuItemDanger}`}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                void handleDelete(habit);
+                              }}
+                            >
+                              Eliminar
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
 
