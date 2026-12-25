@@ -17,6 +17,7 @@ import {
   LoadingSpinner,
 } from '@presentation/components/ui';
 import { routes } from '@presentation/navigation/routes';
+import { usePrivacy } from '@presentation/context/PrivacyContext';
 import { getLocalDateString } from '@shared/utils/date';
 import styles from './HabitsScreen.module.css';
 
@@ -46,6 +47,7 @@ const getCurrentMonthStats = (
 
 export const HabitsScreen = () => {
   const navigate = useNavigate();
+  const { privacyMode } = usePrivacy();
   const [habits, setHabits] = useState<HabitRecord[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -191,13 +193,17 @@ export const HabitsScreen = () => {
                   <div className={styles.habitCard}>
                     <div className={styles.habitTop}>
                       <div className={styles.habitInfo}>
-                        <h3 className={styles.habitTitle}>{habit.title}</h3>
-                        {habit.cue && (
+                        <h3 className={styles.habitTitle}>
+                          {privacyMode
+                            ? '•••••••••• (modo privado)'
+                            : habit.title}
+                        </h3>
+                        {!privacyMode && habit.cue && (
                           <p className={styles.habitMeta}>
                             <strong>Señal:</strong> {habit.cue}
                           </p>
                         )}
-                        {habit.notes && (
+                        {!privacyMode && habit.notes && (
                           <p className={styles.habitMeta}>
                             <strong>
                               {direction === 'build'
