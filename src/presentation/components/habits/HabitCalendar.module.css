@@ -1,0 +1,149 @@
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.monthHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.monthTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin: 0;
+  color: var(--text-primary, #1f2937);
+}
+
+.navButton {
+  background: transparent;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 6px;
+  color: var(--text-primary, #1f2937);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.navButton:hover {
+  background-color: var(--bg-secondary, #f3f4f6);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.emptyCell {
+  min-height: 36px;
+}
+
+.dayCell {
+  min-height: 36px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+  background-color: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #1f2937);
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dayCell:hover {
+  border-color: var(--color-primary, #6b9080);
+}
+
+.dayCell:active {
+  transform: scale(0.96);
+}
+
+.dayToday {
+  box-shadow: inset 0 0 0 2px var(--color-primary, #6b9080);
+  font-weight: 700;
+}
+
+.dayCompleted {
+  background-color: #d8f3dc;
+  border-color: #52b788;
+  color: #1b4332;
+}
+
+.dayMissed {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #7f1d1d;
+}
+
+.statusMark {
+  font-size: 0.65rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary, #6b7280);
+  align-items: center;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dotCompleted {
+  background-color: #52b788;
+}
+
+.dotMissed {
+  background-color: #ef4444;
+}
+
+.dotEmpty {
+  background-color: #e5e7eb;
+  border: 1px solid #d1d5db;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary, #6b7280);
+}

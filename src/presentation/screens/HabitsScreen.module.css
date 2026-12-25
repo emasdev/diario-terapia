@@ -1,0 +1,222 @@
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary, #1f2937);
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary, #6b7280);
+  margin: 0.25rem 0 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary, #1f2937);
+}
+
+.sectionSubtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #6b7280);
+  margin: 0.15rem 0 0;
+}
+
+.addLink {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary, #6b9080);
+  background: transparent;
+  border: 1px solid var(--color-primary, #6b9080);
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.addLink:hover {
+  background-color: var(--bg-secondary, #f3f4f6);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.habitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.habitTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.habitInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.habitTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary, #1f2937);
+}
+
+.habitMeta {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #6b7280);
+  margin: 0;
+}
+
+.badgeBuild,
+.badgeBreak {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badgeBuild {
+  background-color: #d8f3dc;
+  color: #1b4332;
+}
+
+.badgeBreak {
+  background-color: #fde2d9;
+  color: #9c3d22;
+}
+
+.statsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #6b7280);
+}
+
+.todayControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.todayLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+  margin-right: 0.25rem;
+}
+
+.statusBtn {
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #1f2937);
+  cursor: pointer;
+}
+
+.statusBtn:hover {
+  background-color: var(--bg-secondary, #f3f4f6);
+}
+
+.statusBtnCompletedActive {
+  background-color: #d8f3dc;
+  border-color: #52b788;
+  color: #1b4332;
+  font-weight: 600;
+}
+
+.statusBtnMissedActive {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color, #f3f4f6);
+}
+
+.textBtn {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary, #6b9080);
+  cursor: pointer;
+}
+
+.textBtn:hover {
+  text-decoration: underline;
+}
+
+.deleteBtn {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary, #6b7280);
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}

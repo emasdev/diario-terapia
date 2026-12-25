@@ -31,7 +31,7 @@ const modules = [
   {
     id: 'habits',
     title: 'Gestión de hábitos',
-    description: 'Construye y mantiene hábitos positivos',
+    description: 'Incorpora hábitos positivos y reduce conductas no deseadas',
     icon: '✓',
     route: routes.habits,
     color: 'botanical'
